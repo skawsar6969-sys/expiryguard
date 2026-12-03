@@ -40,7 +40,7 @@
   <div id="app" class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col pb-24">
     <!-- Top Header -->
     <header class="bg-gradient-to-r from-emerald-700 to-teal-700 text-white px-3.5 pt-4 pb-5 rounded-b-3xl shadow-md sticky top-0 z-30">
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shrink-0">
             <svg class="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -57,7 +57,7 @@
           <!-- 10-Language Selector -->
           <div class="relative">
             <select id="languageSelector" onchange="changeLanguage(this.value)" aria-label="Select Language"
-              class="appearance-none bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold pl-2 pr-5 py-1.5 rounded-xl border border-white/25 focus:outline-none cursor-pointer transition max-w-[122px] truncate">
+              class="appearance-none bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold pl-2 pr-5 py-1.5 rounded-xl border border-white/25 focus:outline-none cursor-pointer transition max-w-[112px] truncate">
               <option value="bn" class="text-slate-900">🇧🇩 বাংলা (BN)</option>
               <option value="en" class="text-slate-900">🇺🇸 English (EN)</option>
               <option value="ms" class="text-slate-900">🇲🇾 Melayu (MS)</option>
@@ -75,11 +75,20 @@
           </div>
 
           <!-- Notification Bell -->
-          <button onclick="toggleNotifications()" class="relative p-2 rounded-xl bg-white/15 hover:bg-white/25 transition border border-white/20 shrink-0">
+          <button onclick="toggleNotifications()" aria-label="Notifications" class="relative p-2 rounded-xl bg-white/15 hover:bg-white/25 transition border border-white/20 shrink-0">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
             </svg>
             <span id="notifBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-emerald-700">0</span>
+          </button>
+
+          <!-- Settings / Profile Button -->
+          <button onclick="toggleSettingsModal()" aria-label="Settings" class="relative p-2 rounded-xl bg-white/15 hover:bg-white/25 transition border border-white/20 shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span id="accountDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-sky-400 rounded-full border-2 border-emerald-700"></span>
           </button>
         </div>
       </div>
@@ -279,6 +288,116 @@
       </div>
     </div>
 
+    <!-- Settings & Google Sign-In Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <h3 id="settingsModalTitle" class="text-base font-bold text-slate-800">সেটিংস ও অ্যাকাউন্ট</h3>
+            <p id="settingsModalSubtitle" class="text-xs text-slate-400">অ্যালার্ট সীমা, Google অ্যাকাউন্ট ও ডেটা ব্যাকআপ</p>
+          </div>
+          <button onclick="toggleSettingsModal()" class="p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <!-- Google Account / Profile Section -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+            <p id="lblAccountSection" class="text-xs font-bold text-slate-700 mb-2.5">দোকান / প্রোফাইল অ্যাকাউন্ট</p>
+
+            <!-- Logged Out State -->
+            <div id="googleLoggedOutView">
+              <button type="button" onclick="openGoogleSignInForm()" class="w-full flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 font-bold text-xs py-2.5 px-4 rounded-xl border border-slate-300 shadow-xs transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
+                <span id="btnContinueGoogleText">Continue with Google</span>
+              </button>
+
+              <!-- Inline Quick Google Profile Connect -->
+              <form id="googleProfileForm" onsubmit="saveGoogleProfile(event)" class="hidden mt-3 pt-3 border-t border-slate-200 space-y-2.5">
+                <p id="lblGoogleHelper" class="text-[11px] text-slate-500">আপনার Google নাম ও ইমেইল যুক্ত করে দোকানের প্রোফাইল সংরক্ষণ করুন:</p>
+                <input type="text" id="gNameInput" required placeholder="আপনার নাম বা দোকানের নাম"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-emerald-500" />
+                <input type="email" id="gEmailInput" required placeholder="example@gmail.com"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-emerald-500" />
+                <div class="flex gap-2">
+                  <button type="submit" id="btnConfirmGoogle" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 rounded-xl transition">সংযুক্ত করুন</button>
+                  <button type="button" onclick="cancelGoogleSignInForm()" id="btnCancelGoogle" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-600 font-bold text-xs">বাতিল</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Logged In State -->
+            <div id="googleLoggedInView" class="hidden flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div id="userAvatarInitial" class="w-9 h-9 rounded-full bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">K</div>
+                <div class="min-w-0">
+                  <p id="userDisplayName" class="text-xs font-bold text-slate-800 truncate">Shop Owner</p>
+                  <p id="userDisplayEmail" class="text-[11px] text-slate-500 truncate">owner@gmail.com</p>
+                </div>
+              </div>
+              <button type="button" onclick="signOutGoogleProfile()" id="btnSignOutText" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition">
+                সাইন আউট
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Alert Thresholds Section -->
+          <form onsubmit="saveThresholdSettings(event)" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
+            <div>
+              <p id="lblThresholdTitle" class="text-xs font-bold text-slate-700">মেয়াদ অ্যালার্টের দিন নির্ধারণ (Alert Thresholds)</p>
+              <p id="lblThresholdDesc" class="text-[11px] text-slate-500 mt-0.5">কত দিন বাকি থাকলে জরুরি (লাল) ও সতর্কতা (হলুদ) দেখাবে তা ঠিক করুন</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label id="lblUrgentDaysInput" class="block text-[11px] font-bold text-rose-600 mb-1">🔴 জরুরি সীমা (সর্বোচ্চ দিন)</label>
+                <input type="number" id="setUrgentDays" min="1" max="180" value="7" required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:border-rose-500" />
+              </div>
+              <div>
+                <label id="lblWarningDaysInput" class="block text-[11px] font-bold text-amber-600 mb-1">🟡 সতর্কতা সীমা (সর্বোচ্চ দিন)</label>
+                <input type="number" id="setWarningDays" min="2" max="365" value="30" required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+
+            <p id="thresholdErrorMsg" class="hidden text-[11px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5"></p>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="submit" id="btnSaveThresholds" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-xl shadow-xs transition">
+                সেটিংস সংরক্ষণ করুন
+              </button>
+              <button type="button" onclick="resetThresholdDefaults()" id="btnResetThresholds" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold text-xs transition">
+                ডিফল্ট
+              </button>
+            </div>
+          </form>
+
+          <!-- Data Backup & Export -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+            <p id="lblBackupTitle" class="text-xs font-bold text-slate-700 mb-2">ডেটা ব্যাকআপ (JSON)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="exportBackupJSON()" id="btnExportData" class="bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs py-2 px-3 rounded-xl border border-slate-200 transition">
+                ⬇️ ব্যাকআপ ডাউনলোড
+              </button>
+              <label class="bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs py-2 px-3 rounded-xl border border-slate-200 transition text-center cursor-pointer">
+                <span id="btnImportData">⬆️ ব্যাকআপ রিস্টোর</span>
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast -->
     <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 transition whitespace-nowrap"></div>
   </div>
@@ -291,11 +410,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'পণ্যের মেয়াদ ও স্টক ট্র্যাকার',
         searchPlaceholder: 'পণ্যের নাম বা ব্যাচ কোড খুঁজুন...',
-        statUrgent: 'জরুরি', subUrgent: '০–৭ দিন',
-        statWarning: 'সতর্কতা', subWarning: '৮–৩০ দিন',
-        statSafe: 'নিরাপদ', subSafe: '৩০+ দিন',
+        statUrgent: 'জরুরি', subUrgent: (u) => `০–${u} দিন`,
+        statWarning: 'সতর্কতা', subWarning: (u, w) => `${u}–${w} দিন`,
+        statSafe: 'নিরাপদ', subSafe: (w) => `${w}+ দিন`,
         statStock: 'মোট স্টক', subStock: 'দোকানে মজুদ',
-        tabAll: 'সব পণ্য', tabUrgent: '🔴 জরুরি (০–৭ দিন)', tabWarning: '🟡 সতর্কতা (৮–৩০ দিন)', tabSafe: '🟢 নিরাপদ',
+        tabAll: 'সব পণ্য', tabUrgent: (u) => `🔴 জরুরি (০-${u} দিন)`, tabWarning: (u, w) => `🟡 সতর্কতা (${u}-${w} দিন)`, tabSafe: '🟢 নিরাপদ',
         listHeading: 'পণ্যের তালিকা ও স্টক', showingCount: (n) => `${n}টি পণ্য দেখানো হচ্ছে`,
         addBtn: 'পণ্য যোগ করুন', modalTitle: 'নতুন পণ্য ও স্টক যোগ করুন', modalSubtitle: 'মেয়াদ ও দোকানের মজুদ পরিমাণ লিখুন',
         lblName: 'পণ্যের নাম *', phName: 'যেমন: ম্যাঙ্গো ফলের জুস ২৫০ মি.লি.',
@@ -314,6 +433,17 @@
         emptyTitle: 'কোনো পণ্য পাওয়া যায়নি', emptySub: 'নিচের বাটনে চেপে দোকানের পণ্য ও স্টক যোগ করুন',
         noAlerts: 'দারুণ! মেয়াদ শেষ হওয়ার মতো কোনো জরুরি পণ্য নেই।',
         toastAdded: 'পণ্য ও স্টক সফলভাবে যোগ হয়েছে!', toastSold: 'পণ্যটি বিক্রি শেষ হিসেবে সরানো হয়েছে', toastDeleted: 'পণ্য মুছে ফেলা হয়েছে',
+        settingsTitle: 'সেটিংস ও অ্যাকাউন্ট', settingsSubtitle: 'অ্যালার্ট সীমা, Google অ্যাকাউন্ট ও ডেটা ব্যাকআপ',
+        accountSection: 'দোকান / প্রোফাইল অ্যাকাউন্ট', continueGoogle: 'Continue with Google',
+        googleHelper: 'আপনার Google নাম ও ইমেইল যুক্ত করে দোকানের প্রোফাইল সংরক্ষণ করুন:',
+        confirmGoogle: 'সংযুক্ত করুন', cancelGoogle: 'বাতিল', signOut: 'সাইন আউট',
+        thresholdTitle: 'মেয়াদ অ্যালার্টের দিন নির্ধারণ', thresholdDesc: 'কত দিন বাকি থাকলে জরুরি (লাল) ও সতর্কতা (হলুদ) দেখাবে তা ঠিক করুন',
+        urgentDaysInput: '🔴 জরুরি সীমা (সর্বোচ্চ দিন)', warningDaysInput: '🟡 সতর্কতা সীমা (সর্বোচ্চ দিন)',
+        saveThresholds: 'সেটিংস সংরক্ষণ করুন', resetThresholds: 'ডিফল্ট',
+        thresholdErr: 'সতর্কতা সীমা অবশ্যই জরুরি সীমার চেয়ে বেশি হতে হবে!',
+        backupTitle: 'ডেটা ব্যাকআপ (JSON)', exportData: '⬇️ ব্যাকআপ ডাউনলোড', importData: '⬆️ ব্যাকআপ রিস্টোর',
+        toastSettingsSaved: 'সেটিংস সংরক্ষণ করা হয়েছে!', toastGoogleConnected: 'Google অ্যাকাউন্ট যুক্ত হয়েছে!',
+        toastGoogleSignedOut: 'সাইন আউট সম্পন্ন হয়েছে', toastBackupRestored: 'ব্যাকআপ ডেটা রিস্টোর হয়েছে!',
         demoNames: {
           d1: 'ম্যাঙ্গো ফ্রুট জুস ২৫০ মি.লি.', d2: 'পাস্তুরিত তরল দুধ ১ লিটার', d3: 'প্যারাসিটামল ৫০০ মি.গ্রা. ট্যাবলেট',
           d4: 'এনার্জি প্লাস বিস্কুট', d5: 'ন্যাচারাল ফেস ওয়াশ ১০০ গ্রাম', d6: 'বেবি মিল্ক পাউডার ৪০০ গ্রাম'
@@ -325,11 +455,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'Expiry & Shop Stock Tracker',
         searchPlaceholder: 'Search product name or batch code...',
-        statUrgent: 'Urgent', subUrgent: '0–7 days',
-        statWarning: 'Warning', subWarning: '8–30 days',
-        statSafe: 'Safe', subSafe: '30+ days',
+        statUrgent: 'Urgent', subUrgent: (u) => `0–${u} days`,
+        statWarning: 'Warning', subWarning: (u, w) => `${u}–${w} days`,
+        statSafe: 'Safe', subSafe: (w) => `${w}+ days`,
         statStock: 'Total Stock', subStock: 'In shop',
-        tabAll: 'All Items', tabUrgent: '🔴 Urgent (0–7d)', tabWarning: '🟡 Warning (8–30d)', tabSafe: '🟢 Safe',
+        tabAll: 'All Items', tabUrgent: (u) => `🔴 Urgent (0–${u}d)`, tabWarning: (u, w) => `🟡 Warning (${u}–${w}d)`, tabSafe: '🟢 Safe',
         listHeading: 'Inventory & Expiry List', showingCount: (n) => `Showing ${n} item(s)`,
         addBtn: 'Add Product', modalTitle: 'Add Product & Stock', modalSubtitle: 'Enter expiry date and shop quantity',
         lblName: 'Product Name *', phName: 'e.g. Mango Fruit Juice 250ml',
@@ -348,6 +478,17 @@
         emptyTitle: 'No products found', emptySub: 'Tap the button below to add shop products & stock',
         noAlerts: 'Great! No urgent expiring products right now.',
         toastAdded: 'Product & stock added successfully!', toastSold: 'Marked as sold & cleared', toastDeleted: 'Product deleted',
+        settingsTitle: 'Settings & Account', settingsSubtitle: 'Alert thresholds, Google profile & backup',
+        accountSection: 'Shop / Profile Account', continueGoogle: 'Continue with Google',
+        googleHelper: 'Connect your Google name & email to save your shop profile:',
+        confirmGoogle: 'Connect', cancelGoogle: 'Cancel', signOut: 'Sign Out',
+        thresholdTitle: 'Custom Alert Thresholds', thresholdDesc: 'Set day limits for Urgent (Red) and Warning (Amber) alerts',
+        urgentDaysInput: '🔴 Urgent Limit (Max Days)', warningDaysInput: '🟡 Warning Limit (Max Days)',
+        saveThresholds: 'Save Settings', resetThresholds: 'Default',
+        thresholdErr: 'Warning days must be greater than Urgent days!',
+        backupTitle: 'Data Backup (JSON)', exportData: '⬇️ Download Backup', importData: '⬆️ Restore Backup',
+        toastSettingsSaved: 'Settings saved successfully!', toastGoogleConnected: 'Google account connected!',
+        toastGoogleSignedOut: 'Signed out successfully', toastBackupRestored: 'Backup data restored!',
         demoNames: {
           d1: 'Mango Fruit Juice 250ml', d2: 'Fresh Pasteurized Milk 1L', d3: 'Paracetamol 500mg Tablets',
           d4: 'Energy Plus Biscuits Pack', d5: 'Natural Face Wash 100g', d6: 'Infant Milk Formula 400g'
@@ -359,11 +500,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'Penjejak Tarikh Luput & Stok',
         searchPlaceholder: 'Cari nama produk atau kod rak...',
-        statUrgent: 'Segera', subUrgent: '0–7 hari',
-        statWarning: 'Amaran', subWarning: '8–30 hari',
-        statSafe: 'Selamat', subSafe: '30+ hari',
+        statUrgent: 'Segera', subUrgent: (u) => `0–${u} hari`,
+        statWarning: 'Amaran', subWarning: (u, w) => `${u}–${w} hari`,
+        statSafe: 'Selamat', subSafe: (w) => `${w}+ hari`,
         statStock: 'Jumlah Stok', subStock: 'Dalam kedai',
-        tabAll: 'Semua', tabUrgent: '🔴 Segera (0–7h)', tabWarning: '🟡 Amaran (8–30h)', tabSafe: '🟢 Selamat',
+        tabAll: 'Semua', tabUrgent: (u) => `🔴 Segera (0–${u}h)`, tabWarning: (u, w) => `🟡 Amaran (${u}–${w}h)`, tabSafe: '🟢 Selamat',
         listHeading: 'Senarai Stok & Tarikh Luput', showingCount: (n) => `${n} produk dipaparkan`,
         addBtn: 'Tambah Produk', modalTitle: 'Tambah Produk & Stok', modalSubtitle: 'Masukkan tarikh luput dan kuantiti stok',
         lblName: 'Nama Produk *', phName: 'cth: Jus Mangga 250ml',
@@ -382,6 +523,17 @@
         emptyTitle: 'Tiada produk ditemui', emptySub: 'Tekan butang di bawah untuk tambah stok kedai',
         noAlerts: 'Bagus! Tiada produk hampir luput buat masa ini.',
         toastAdded: 'Produk & stok berjaya ditambah!', toastSold: 'Ditanda habis dijual', toastDeleted: 'Produk dipadam',
+        settingsTitle: 'Tetapan & Akaun', settingsSubtitle: 'Had amaran, akaun Google & sandaran data',
+        accountSection: 'Akaun Kedai / Profil', continueGoogle: 'Continue with Google',
+        googleHelper: 'Masukkan nama & e-mel Google anda untuk simpan profil:',
+        confirmGoogle: 'Sambung', cancelGoogle: 'Batal', signOut: 'Log Keluar',
+        thresholdTitle: 'Had Hari Amaran Tersuai', thresholdDesc: 'Tetapkan had hari untuk status Segera (Merah) dan Amaran (Kuning)',
+        urgentDaysInput: '🔴 Had Segera (Hari Maks)', warningDaysInput: '🟡 Had Amaran (Hari Maks)',
+        saveThresholds: 'Simpan Tetapan', resetThresholds: 'Asal',
+        thresholdErr: 'Hari amaran mestilah lebih besar daripada hari segera!',
+        backupTitle: 'Sandaran Data (JSON)', exportData: '⬇️ Muat Turun Sandaran', importData: '⬆️ Pulihkan Sandaran',
+        toastSettingsSaved: 'Tetapan berjaya disimpan!', toastGoogleConnected: 'Akaun Google disambungkan!',
+        toastGoogleSignedOut: 'Berjaya log keluar', toastBackupRestored: 'Data sandaran dipulihkan!',
         demoNames: {
           d1: 'Jus Buah Mangga 250ml', d2: 'Susu Segar Pasteur 1L', d3: 'Tablet Paracetamol 500mg',
           d4: 'Biskut Energy Plus', d5: 'Pencuci Muka Semula Jadi 100g', d6: 'Susu Formula Bayi 400g'
@@ -393,11 +545,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'एक्सपायरी और दुकान स्टॉक ट्रैकर',
         searchPlaceholder: 'उत्पाद का नाम या बैच कोड खोजें...',
-        statUrgent: 'अत्यावश्यक', subUrgent: '०–७ दिन',
-        statWarning: 'चेतावनी', subWarning: '८–३० दिन',
-        statSafe: 'सुरक्षित', subSafe: '३०+ दिन',
+        statUrgent: 'अत्यावश्यक', subUrgent: (u) => `०–${u} दिन`,
+        statWarning: 'चेतावनी', subWarning: (u, w) => `${u}–${w} दिन`,
+        statSafe: 'सुरक्षित', subSafe: (w) => `${w}+ दिन`,
         statStock: 'कुल स्टॉक', subStock: 'दुकान में उपलब्ध',
-        tabAll: 'सभी उत्पाद', tabUrgent: '🔴 अत्यावश्यक (०–७ दिन)', tabWarning: '🟡 चेतावनी (८–३० दिन)', tabSafe: '🟢 सुरक्षित',
+        tabAll: 'सभी उत्पाद', tabUrgent: (u) => `🔴 अत्यावश्यक (०–${u} दिन)`, tabWarning: (u, w) => `🟡 चेतावनी (${u}–${w} दिन)`, tabSafe: '🟢 सुरक्षित',
         listHeading: 'इन्वेंट्री और एक्सपायरी सूची', showingCount: (n) => `${n} उत्पाद दिखाए जा रहे हैं`,
         addBtn: 'उत्पाद जोड़ें', modalTitle: 'नया उत्पाद और स्टॉक जोड़ें', modalSubtitle: 'एक्सपायरी तिथि और दुकान का स्टॉक दर्ज करें',
         lblName: 'उत्पाद का नाम *', phName: 'उदा: मैंगो जूस २५० मि.ली.',
@@ -416,6 +568,17 @@
         emptyTitle: 'कोई उत्पाद नहीं मिला', emptySub: 'नया उत्पाद जोड़ने के लिए नीचे बटन दबाएं',
         noAlerts: 'बढ़िया! अभी कोई उत्पाद एक्सपायर होने वाला नहीं है।',
         toastAdded: 'उत्पाद और स्टॉक सफलतापूर्वक जोड़ा गया!', toastSold: 'बिका हुआ चिह्नित किया गया', toastDeleted: 'उत्पाद हटाया गया',
+        settingsTitle: 'सेटिंग्स और अकाउंट', settingsSubtitle: 'अलर्ट सीमा, Google अकाउंट और डेटा बैकअप',
+        accountSection: 'दुकान / प्रोफ़ाइल अकाउंट', continueGoogle: 'Continue with Google',
+        googleHelper: 'अपनी दुकान की प्रोफ़ाइल सेव करने के लिए Google नाम और ईमेल जोड़ें:',
+        confirmGoogle: 'जोड़ें', cancelGoogle: 'रद्द करें', signOut: 'साइन आउट',
+        thresholdTitle: 'अलर्ट दिन सीमा तय करें', thresholdDesc: 'अत्यावश्यक (लाल) और चेतावनी (पीला) के लिए दिन तय करें',
+        urgentDaysInput: '🔴 अत्यावश्यक सीमा (दिन)', warningDaysInput: '🟡 चेतावनी सीमा (दिन)',
+        saveThresholds: 'सेटिंग्स सेव करें', resetThresholds: 'डिफ़ॉल्ट',
+        thresholdErr: 'चेतावनी के दिन अत्यावश्यक दिनों से अधिक होने चाहिए!',
+        backupTitle: 'डेटा बैकअप (JSON)', exportData: '⬇️ बैकअप डाउनलोड', importData: '⬆️ बैकअप रीस्टोर',
+        toastSettingsSaved: 'सेटिंग्स सेव हो गईं!', toastGoogleConnected: 'Google अकाउंट जुड़ गया!',
+        toastGoogleSignedOut: 'साइन आउट हो गया', toastBackupRestored: 'बैकअप डेटा रीस्टोर हो गया!',
         demoNames: {
           d1: 'मैंगो फ्रूट जूस २५० मि.ली.', d2: 'ताज़ा पाश्चुरीकृत दूध १ लीटर', d3: 'पैरासिटामोल ५०० मि.ग्रा. टैबलेट',
           d4: 'एनर्जी प्लस बिस्कुट पैक', d5: 'नेचुरल फेस वॉश १०० ग्राम', d6: 'बेबी मिल्क पाउडर ४०० ग्राम'
@@ -427,11 +590,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'متتبع الصلاحية ومخزون المتجر',
         searchPlaceholder: 'ابحث عن اسم المنتج أو رقم الرف...',
-        statUrgent: 'عاجل', subUrgent: '٠–٧ أيام',
-        statWarning: 'تحذير', subWarning: '٨–٣٠ يوم',
-        statSafe: 'آمن', subSafe: '+٣٠ يوم',
+        statUrgent: 'عاجل', subUrgent: (u) => `٠–${u} أيام`,
+        statWarning: 'تحذير', subWarning: (u, w) => `${u}–${w} يوم`,
+        statSafe: 'آمن', subSafe: (w) => `+${w} يوم`,
         statStock: 'إجمالي المخزون', subStock: 'في المتجر',
-        tabAll: 'الكل', tabUrgent: '🔴 عاجل (٠–٧ أيام)', tabWarning: '🟡 تحذير (٨–٣٠ يوم)', tabSafe: '🟢 آمن',
+        tabAll: 'الكل', tabUrgent: (u) => `🔴 عاجل (٠–${u} أيام)`, tabWarning: (u, w) => `🟡 تحذير (${u}–${w} يوم)`, tabSafe: '🟢 آمن',
         listHeading: 'قائمة المخزون والصلاحية', showingCount: (n) => `عرض ${n} منتج`,
         addBtn: 'إضافة منتج', modalTitle: 'إضافة منتج ومخزون', modalSubtitle: 'أدخل تاريخ الانتهاء وكمية المخزون',
         lblName: 'اسم المنتج *', phName: 'مثال: عصير مانجو ٢٥٠ مل',
@@ -450,6 +613,17 @@
         emptyTitle: 'لم يتم العثور على منتجات', emptySub: 'اضغط على الزر أدناه لإضافة منتجات المتجر',
         noAlerts: 'ممتاز! لا توجد منتجات قريبة الانتهاء حالياً.',
         toastAdded: 'تمت إضافة المنتج والمخزون بنجاح!', toastSold: 'تم التحديد كمباع', toastDeleted: 'تم حذف المنتج',
+        settingsTitle: 'الإعدادات والحساب', settingsSubtitle: 'حدود التنبيه وحساب Google والنسخ الاحتياطي',
+        accountSection: 'حساب المتجر / الملف الشخصي', continueGoogle: 'Continue with Google',
+        googleHelper: 'أدخل اسمك وبريدك الإلكتروني في Google لحفظ ملفك الشخصي:',
+        confirmGoogle: 'ربط الحساب', cancelGoogle: 'إلغاء', signOut: 'تسجيل الخروج',
+        thresholdTitle: 'تخصيص أيام التنبيه', thresholdDesc: 'حدد عدد الأيام لحالة عاجل (أحمر) وتحذير (أصفر)',
+        urgentDaysInput: '🔴 حد العاجل (أيام)', warningDaysInput: '🟡 حد التحذير (أيام)',
+        saveThresholds: 'حفظ الإعدادات', resetThresholds: 'افتراضي',
+        thresholdErr: 'يجب أن تكون أيام التحذير أكبر من أيام العاجل!',
+        backupTitle: 'النسخ الاحتياطي للبيانات (JSON)', exportData: '⬇️ تنزيل نسخة احتياطية', importData: '⬆️ استعادة نسخة',
+        toastSettingsSaved: 'تم حفظ الإعدادات!', toastGoogleConnected: 'تم ربط حساب Google!',
+        toastGoogleSignedOut: 'تم تسجيل الخروج', toastBackupRestored: 'تمت استعادة البيانات!',
         demoNames: {
           d1: 'عصير مانجو طبيعي ٢٥٠ مل', d2: 'حليب طازج مبستر ١ لتر', d3: 'أقراص باراسيتامول ٥٠٠ ملغ',
           d4: 'بسكويت إنرجي بلس', d5: 'غسول وجه طبيعي ١٠٠ جم', d6: 'حليب أطفال مجفف ٤٠٠ جم'
@@ -461,11 +635,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'Control de Caducidad e Inventario',
         searchPlaceholder: 'Buscar producto o código de lote...',
-        statUrgent: 'Urgente', subUrgent: '0–7 días',
-        statWarning: 'Aviso', subWarning: '8–30 días',
-        statSafe: 'Seguro', subSafe: '30+ días',
+        statUrgent: 'Urgente', subUrgent: (u) => `0–${u} días`,
+        statWarning: 'Aviso', subWarning: (u, w) => `${u}–${w} días`,
+        statSafe: 'Seguro', subSafe: (w) => `${w}+ días`,
         statStock: 'Stock Total', subStock: 'En tienda',
-        tabAll: 'Todos', tabUrgent: '🔴 Urgente (0–7d)', tabWarning: '🟡 Aviso (8–30d)', tabSafe: '🟢 Seguro',
+        tabAll: 'Todos', tabUrgent: (u) => `🔴 Urgente (0–${u}d)`, tabWarning: (u, w) => `🟡 Aviso (${u}–${w}d)`, tabSafe: '🟢 Seguro',
         listHeading: 'Inventario y Caducidad', showingCount: (n) => `Mostrando ${n} producto(s)`,
         addBtn: 'Añadir Producto', modalTitle: 'Añadir Producto y Stock', modalSubtitle: 'Ingrese fecha de caducidad y cantidad',
         lblName: 'Nombre del Producto *', phName: 'ej. Jugo de Mango 250ml',
@@ -484,6 +658,17 @@
         emptyTitle: 'No hay productos', emptySub: 'Toca el botón inferior para añadir inventario',
         noAlerts: '¡Genial! No hay productos próximos a caducar.',
         toastAdded: '¡Producto y stock añadidos!', toastSold: 'Marcado como vendido', toastDeleted: 'Producto eliminado',
+        settingsTitle: 'Ajustes y Cuenta', settingsSubtitle: 'Umbrales de alerta, cuenta Google y respaldo',
+        accountSection: 'Cuenta de Tienda / Perfil', continueGoogle: 'Continue with Google',
+        googleHelper: 'Ingresa tu nombre y correo de Google para guardar tu perfil:',
+        confirmGoogle: 'Conectar', cancelGoogle: 'Cancelar', signOut: 'Cerrar sesión',
+        thresholdTitle: 'Umbrales de Alerta Personalizados', thresholdDesc: 'Define días para Urgente (Rojo) y Aviso (Ámbar)',
+        urgentDaysInput: '🔴 Límite Urgente (Días)', warningDaysInput: '🟡 Límite Aviso (Días)',
+        saveThresholds: 'Guardar Ajustes', resetThresholds: 'Defecto',
+        thresholdErr: '¡Los días de aviso deben ser mayores que los urgentes!',
+        backupTitle: 'Copia de Seguridad (JSON)', exportData: '⬇️ Descargar Copia', importData: '⬆️ Restaurar Copia',
+        toastSettingsSaved: '¡Ajustes guardados!', toastGoogleConnected: '¡Cuenta de Google conectada!',
+        toastGoogleSignedOut: 'Sesión cerrada', toastBackupRestored: '¡Copia restaurada!',
         demoNames: {
           d1: 'Jugo de Mango 250ml', d2: 'Leche Fresca Pasteurizada 1L', d3: 'Tabletas Paracetamol 500mg',
           d4: 'Galletas Energy Plus', d5: 'Limpiador Facial Natural 100g', d6: 'Fórmula Infantil en Polvo 400g'
@@ -495,11 +680,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'Suivi des Dates Limites et Stocks',
         searchPlaceholder: 'Rechercher un produit ou lot...',
-        statUrgent: 'Urgent', subUrgent: '0–7 jours',
-        statWarning: 'Alerte', subWarning: '8–30 jours',
-        statSafe: 'Sûr', subSafe: '30+ jours',
+        statUrgent: 'Urgent', subUrgent: (u) => `0–${u} jours`,
+        statWarning: 'Alerte', subWarning: (u, w) => `${u}–${w} jours`,
+        statSafe: 'Sûr', subSafe: (w) => `${w}+ jours`,
         statStock: 'Stock Total', subStock: 'En magasin',
-        tabAll: 'Tout', tabUrgent: '🔴 Urgent (0–7j)', tabWarning: '🟡 Alerte (8–30j)', tabSafe: '🟢 Sûr',
+        tabAll: 'Tout', tabUrgent: (u) => `🔴 Urgent (0–${u}j)`, tabWarning: (u, w) => `🟡 Alerte (${u}–${w}j)`, tabSafe: '🟢 Sûr',
         listHeading: 'Inventaire et Péremption', showingCount: (n) => `${n} produit(s) affiché(s)`,
         addBtn: 'Ajouter Produit', modalTitle: 'Ajouter Produit et Stock', modalSubtitle: 'Entrez la date limite et la quantité',
         lblName: 'Nom du Produit *', phName: 'ex: Jus de Mangue 250ml',
@@ -518,6 +703,17 @@
         emptyTitle: 'Aucun produit trouvé', emptySub: 'Appuyez ci-dessous pour ajouter un produit',
         noAlerts: 'Parfait ! Aucun produit proche de la péremption.',
         toastAdded: 'Produit et stock ajoutés !', toastSold: 'Marqué comme vendu', toastDeleted: 'Produit supprimé',
+        settingsTitle: 'Paramètres et Compte', settingsSubtitle: 'Seuils d’alerte, compte Google et sauvegarde',
+        accountSection: 'Compte Boutique / Profil', continueGoogle: 'Continue with Google',
+        googleHelper: 'Entrez votre nom et e-mail Google pour enregistrer votre profil :',
+        confirmGoogle: 'Connecter', cancelGoogle: 'Annuler', signOut: 'Déconnexion',
+        thresholdTitle: 'Seuils d’Alerte Personnalisés', thresholdDesc: 'Définir les jours pour Urgent (Rouge) et Alerte (Jaune)',
+        urgentDaysInput: '🔴 Limite Urgent (Jours)', warningDaysInput: '🟡 Limite Alerte (Jours)',
+        saveThresholds: 'Enregistrer', resetThresholds: 'Défaut',
+        thresholdErr: 'Les jours d’alerte doivent dépasser les jours urgents !',
+        backupTitle: 'Sauvegarde des Données (JSON)', exportData: '⬇️ Télécharger', importData: '⬆️ Restaurer',
+        toastSettingsSaved: 'Paramètres enregistrés !', toastGoogleConnected: 'Compte Google connecté !',
+        toastGoogleSignedOut: 'Déconnecté', toastBackupRestored: 'Sauvegarde restaurée !',
         demoNames: {
           d1: 'Jus de Mangue 250ml', d2: 'Lait Frais Pasteurisé 1L', d3: 'Comprimés Paracétamol 500mg',
           d4: 'Biscuits Energy Plus', d5: 'Nettoyant Visage Naturel 100g', d6: 'Lait Infantile en Poudre 400g'
@@ -529,11 +725,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'Pelacak Kedaluwarsa & Stok Toko',
         searchPlaceholder: 'Cari nama produk atau kode rak...',
-        statUrgent: 'Mendesak', subUrgent: '0–7 hari',
-        statWarning: 'Peringatan', subWarning: '8–30 hari',
-        statSafe: 'Aman', subSafe: '30+ hari',
+        statUrgent: 'Mendesak', subUrgent: (u) => `0–${u} hari`,
+        statWarning: 'Peringatan', subWarning: (u, w) => `${u}–${w} hari`,
+        statSafe: 'Aman', subSafe: (w) => `${w}+ hari`,
         statStock: 'Total Stok', subStock: 'Di toko',
-        tabAll: 'Semua', tabUrgent: '🔴 Mendesak (0–7h)', tabWarning: '🟡 Peringatan (8–30h)', tabSafe: '🟢 Aman',
+        tabAll: 'Semua', tabUrgent: (u) => `🔴 Mendesak (0–${u}h)`, tabWarning: (u, w) => `🟡 Peringatan (${u}–${w}h)`, tabSafe: '🟢 Aman',
         listHeading: 'Daftar Stok & Kedaluwarsa', showingCount: (n) => `Menampilkan ${n} produk`,
         addBtn: 'Tambah Produk', modalTitle: 'Tambah Produk & Stok', modalSubtitle: 'Masukkan tanggal kedaluwarsa dan jumlah stok',
         lblName: 'Nama Produk *', phName: 'cth: Jus Mangga 250ml',
@@ -552,6 +748,17 @@
         emptyTitle: 'Produk tidak ditemukan', emptySub: 'Tekan tombol di bawah untuk menambah stok toko',
         noAlerts: 'Bagus! Tidak ada produk yang segera kedaluwarsa.',
         toastAdded: 'Produk & stok berhasil ditambahkan!', toastSold: 'Ditandai terjual habis', toastDeleted: 'Produk dihapus',
+        settingsTitle: 'Pengaturan & Akun', settingsSubtitle: 'Batas peringatan, akun Google & cadangan data',
+        accountSection: 'Akun Toko / Profil', continueGoogle: 'Continue with Google',
+        googleHelper: 'Masukkan nama & email Google Anda untuk menyimpan profil:',
+        confirmGoogle: 'Hubungkan', cancelGoogle: 'Batal', signOut: 'Keluar',
+        thresholdTitle: 'Batas Hari Peringatan', thresholdDesc: 'Atur batas hari untuk Mendesak (Merah) dan Peringatan (Kuning)',
+        urgentDaysInput: '🔴 Batas Mendesak (Hari)', warningDaysInput: '🟡 Batas Peringatan (Hari)',
+        saveThresholds: 'Simpan Pengaturan', resetThresholds: 'Default',
+        thresholdErr: 'Hari peringatan harus lebih besar dari hari mendesak!',
+        backupTitle: 'Cadangan Data (JSON)', exportData: '⬇️ Unduh Cadangan', importData: '⬆️ Pulihkan Cadangan',
+        toastSettingsSaved: 'Pengaturan disimpan!', toastGoogleConnected: 'Akun Google terhubung!',
+        toastGoogleSignedOut: 'Berhasil keluar', toastBackupRestored: 'Data cadangan dipulihkan!',
         demoNames: {
           d1: 'Jus Buah Mangga 250ml', d2: 'Susu Segar Pasteurisasi 1L', d3: 'Tablet Paracetamol 500mg',
           d4: 'Biskuit Energy Plus', d5: 'Sabun Wajah Alami 100g', d6: 'Susu Formula Bayi 400g'
@@ -563,11 +770,11 @@
         dateFmt: (d, m, y) => `${d} ${m} ${y}`,
         subtitle: 'ایکسپائری اور دکان اسٹاک ٹریکر',
         searchPlaceholder: 'پروڈکٹ کا نام یا بیچ کوڈ تلاش کریں...',
-        statUrgent: 'فوری', subUrgent: '٠–٧ دن',
-        statWarning: 'انتباہ', subWarning: '٨–٣٠ دن',
-        statSafe: 'محفوظ', subSafe: '+٣٠ دن',
+        statUrgent: 'فوری', subUrgent: (u) => `٠–${u} دن`,
+        statWarning: 'انتباہ', subWarning: (u, w) => `${u}–${w} دن`,
+        statSafe: 'محفوظ', subSafe: (w) => `+${w} دن`,
         statStock: 'کل اسٹاک', subStock: 'دکان میں موجود',
-        tabAll: 'تمام اشیاء', tabUrgent: '🔴 فوری (٠–٧ دن)', tabWarning: '🟡 انتباہ (٨–٣٠ دن)', tabSafe: '🟢 محفوظ',
+        tabAll: 'تمام اشیاء', tabUrgent: (u) => `🔴 فوری (٠–${u} دن)`, tabWarning: (u, w) => `🟡 انتباہ (${u}–${w} دن)`, tabSafe: '🟢 محفوظ',
         listHeading: 'اسٹاک اور ایکسپائری فہرست', showingCount: (n) => `${n} اشیاء دکھائی جا رہی ہیں`,
         addBtn: 'پروڈکٹ شامل کریں', modalTitle: 'نیا پروڈکٹ اور اسٹاک شامل کریں', modalSubtitle: 'ایکسپائری تاریخ اور دکان کا اسٹاک درج کریں',
         lblName: 'پروڈکٹ کا نام *', phName: 'مثال: مینگو جوس ٢٥٠ ملی لیٹر',
@@ -586,6 +793,17 @@
         emptyTitle: 'کوئی پروڈکٹ نہیں ملا', emptySub: 'نیچے بٹن دبا کر دکان کا اسٹاک شامل کریں',
         noAlerts: 'بہترین! فی الحال کوئی پروڈکٹ ایکسپائر ہونے والا نہیں ہے۔',
         toastAdded: 'پروڈکٹ اور اسٹاک کامیابی سے شامل ہوگیا!', toastSold: 'فروخت شدہ نشان زد کر دیا گیا', toastDeleted: 'پروڈکٹ حذف کر دیا گیا',
+        settingsTitle: 'سیٹنگز اور اکاؤنٹ', settingsSubtitle: 'الرٹ کی حد، Google اکاؤنٹ اور ڈیٹا بیک اپ',
+        accountSection: 'دکان / پروفائل اکاؤنٹ', continueGoogle: 'Continue with Google',
+        googleHelper: 'اپنی دکان کا پروفائل محفوظ کرنے کے لیے Google نام اور ای میل درج کریں:',
+        confirmGoogle: 'منسلک کریں', cancelGoogle: 'منسوخ', signOut: 'سائن آؤٹ',
+        thresholdTitle: 'الرٹ کے دنوں کی حد مقرر کریں', thresholdDesc: 'فوری (سرخ) اور انتباہ (پیلا) کے دن طے کریں',
+        urgentDaysInput: '🔴 فوری حد (دن)', warningDaysInput: '🟡 انتباہ حد (دن)',
+        saveThresholds: 'سیٹنگز محفوظ کریں', resetThresholds: 'ڈیفالٹ',
+        thresholdErr: 'انتباہ کے دن فوری دنوں سے زیادہ ہونے چاہئیں!',
+        backupTitle: 'ڈیٹا بیک اپ (JSON)', exportData: '⬇️ بیک اپ ڈاؤن لوڈ', importData: '⬆️ بیک اپ بحال کریں',
+        toastSettingsSaved: 'سیٹنگز محفوظ ہوگئیں!', toastGoogleConnected: 'Google اکاؤنٹ منسلک ہوگیا!',
+        toastGoogleSignedOut: 'سائن آؤٹ ہوگیا', toastBackupRestored: 'بیک اپ ڈیٹا بحال ہوگیا!',
         demoNames: {
           d1: 'مینگو فروٹ جوس ٢٥٠ ملی لیٹر', d2: 'تازہ دودھ ١ لیٹر', d3: 'پیراسیٹامول ٥٠٠ ملی گرام گولیاں',
           d4: 'انرجی پلس بسکٹ پیک', d5: 'نیچرل فیس واش ١٠٠ گرام', d6: 'بے بی ملک پاؤڈر ٤٠٠ گرام'
@@ -597,11 +815,11 @@
         dateFmt: (d, m, y) => `${y}年${m}${d}日`,
         subtitle: '保质期与店铺库存管理',
         searchPlaceholder: '搜索商品名称或货架号...',
-        statUrgent: '紧急', subUrgent: '0–7天',
-        statWarning: '预警', subWarning: '8–30天',
-        statSafe: '安全', subSafe: '30天以上',
+        statUrgent: '紧急', subUrgent: (u) => `0–${u}天`,
+        statWarning: '预警', subWarning: (u, w) => `${u}–${w}天`,
+        statSafe: '安全', subSafe: (w) => `${w}天以上`,
         statStock: '总库存', subStock: '店内现货',
-        tabAll: '全部商品', tabUrgent: '🔴 紧急 (0–7天)', tabWarning: '🟡 预警 (8–30天)', tabSafe: '🟢 安全',
+        tabAll: '全部商品', tabUrgent: (u) => `🔴 紧急 (0–${u}天)`, tabWarning: (u, w) => `🟡 预警 (${u}–${w}天)`, tabSafe: '🟢 安全',
         listHeading: '库存与保质期列表', showingCount: (n) => `显示 ${n} 件商品`,
         addBtn: '添加商品', modalTitle: '添加商品与库存', modalSubtitle: '输入到期日期和店内库存数量',
         lblName: '商品名称 *', phName: '例如：芒果汁 250ml',
@@ -620,6 +838,17 @@
         emptyTitle: '未找到商品', emptySub: '点击下方按钮添加店铺商品和库存',
         noAlerts: '太棒了！目前没有即将过期的紧急商品。',
         toastAdded: '商品与库存已成功添加！', toastSold: '已标记为售完', toastDeleted: '商品已删除',
+        settingsTitle: '设置与账号', settingsSubtitle: '提醒阈值、Google 账号与数据备份',
+        accountSection: '店铺 / 个人账号', continueGoogle: 'Continue with Google',
+        googleHelper: '输入您的 Google 名称和邮箱以保存店铺资料：',
+        confirmGoogle: '连接账号', cancelGoogle: '取消', signOut: '退出登录',
+        thresholdTitle: '自定义提醒天数', thresholdDesc: '设置紧急（红色）和预警（黄色）的天数范围',
+        urgentDaysInput: '🔴 紧急上限（天）', warningDaysInput: '🟡 预警上限（天）',
+        saveThresholds: '保存设置', resetThresholds: '默认',
+        thresholdErr: '预警天数必须大于紧急天数！',
+        backupTitle: '数据备份 (JSON)', exportData: '⬇️ 下载备份', importData: '⬆️ 恢复备份',
+        toastSettingsSaved: '设置已保存！', toastGoogleConnected: 'Google 账号已连接！',
+        toastGoogleSignedOut: '已退出登录', toastBackupRestored: '备份数据已恢复！',
         demoNames: {
           d1: '纯正芒果汁 250ml', d2: '巴氏杀菌鲜牛奶 1L', d3: '对乙酰氨基酚片 500mg',
           d4: '能量加倍饼干家庭装', d5: '天然净颜洗面奶 100g', d6: '婴幼儿配方奶粉 400g'
@@ -629,8 +858,13 @@
 
     const STORAGE_KEY = 'expiry_guard_products_v4';
     const LANG_KEY = 'expiry_guard_lang_v4';
+    const THRESHOLD_KEY = 'expiry_guard_thresholds_v4';
+    const USER_KEY = 'expiry_guard_google_user_v4';
+
     let currentLang = localStorage.getItem(LANG_KEY) || 'bn';
     let currentFilter = 'all';
+    let thresholds = JSON.parse(localStorage.getItem(THRESHOLD_KEY)) || { urgent: 7, warning: 30 };
+    let googleUser = JSON.parse(localStorage.getItem(USER_KEY)) || null;
 
     function formatNum(val) {
       const str = String(val);
@@ -676,8 +910,8 @@
     }
 
     function getStatus(days) {
-      if (days <= 7) return 'urgent';
-      if (days <= 30) return 'warning';
+      if (days <= thresholds.urgent) return 'urgent';
+      if (days <= thresholds.warning) return 'warning';
       return 'safe';
     }
 
@@ -699,6 +933,10 @@
 
     function applyTranslations() {
       const t = translations[currentLang] || translations.bn;
+      const uFmt = formatNum(thresholds.urgent);
+      const wStartFmt = formatNum(thresholds.urgent + 1);
+      const wFmt = formatNum(thresholds.warning);
+
       document.documentElement.lang = currentLang;
       document.documentElement.dir = t.dir;
       document.getElementById('languageSelector').value = currentLang;
@@ -706,17 +944,17 @@
       document.getElementById('appSubtitle').textContent = t.subtitle;
       document.getElementById('searchInput').placeholder = t.searchPlaceholder;
       document.getElementById('lblStatUrgent').textContent = t.statUrgent;
-      document.getElementById('lblSubUrgent').textContent = t.subUrgent;
+      document.getElementById('lblSubUrgent').textContent = t.subUrgent(uFmt);
       document.getElementById('lblStatWarning').textContent = t.statWarning;
-      document.getElementById('lblSubWarning').textContent = t.subWarning;
+      document.getElementById('lblSubWarning').textContent = t.subWarning(wStartFmt, wFmt);
       document.getElementById('lblStatSafe').textContent = t.statSafe;
-      document.getElementById('lblSubSafe').textContent = t.subSafe;
+      document.getElementById('lblSubSafe').textContent = t.subSafe(wFmt);
       document.getElementById('lblStatStock').textContent = t.statStock;
       document.getElementById('lblSubStock').textContent = t.subStock;
 
       document.getElementById('tab-all').textContent = t.tabAll;
-      document.getElementById('tab-urgent').textContent = t.tabUrgent;
-      document.getElementById('tab-warning').textContent = t.tabWarning;
+      document.getElementById('tab-urgent').textContent = t.tabUrgent(uFmt);
+      document.getElementById('tab-warning').textContent = t.tabWarning(wStartFmt, wFmt);
       document.getElementById('tab-safe').textContent = t.tabSafe;
 
       document.getElementById('listHeading').textContent = t.listHeading;
@@ -733,6 +971,25 @@
       document.getElementById('lblAlertDays').textContent = t.lblAlertDays;
       document.getElementById('btnSubmitForm').textContent = t.submitBtn;
       document.getElementById('notifTitle').textContent = t.notifTitle;
+
+      // Settings modal translations
+      document.getElementById('settingsModalTitle').textContent = t.settingsTitle;
+      document.getElementById('settingsModalSubtitle').textContent = t.settingsSubtitle;
+      document.getElementById('lblAccountSection').textContent = t.accountSection;
+      document.getElementById('btnContinueGoogleText').textContent = t.continueGoogle;
+      document.getElementById('lblGoogleHelper').textContent = t.googleHelper;
+      document.getElementById('btnConfirmGoogle').textContent = t.confirmGoogle;
+      document.getElementById('btnCancelGoogle').textContent = t.cancelGoogle;
+      document.getElementById('btnSignOutText').textContent = t.signOut;
+      document.getElementById('lblThresholdTitle').textContent = t.thresholdTitle;
+      document.getElementById('lblThresholdDesc').textContent = t.thresholdDesc;
+      document.getElementById('lblUrgentDaysInput').textContent = t.urgentDaysInput;
+      document.getElementById('lblWarningDaysInput').textContent = t.warningDaysInput;
+      document.getElementById('btnSaveThresholds').textContent = t.saveThresholds;
+      document.getElementById('btnResetThresholds').textContent = t.resetThresholds;
+      document.getElementById('lblBackupTitle').textContent = t.backupTitle;
+      document.getElementById('btnExportData').textContent = t.exportData;
+      document.getElementById('btnImportData').textContent = t.importData;
 
       const catFilter = document.getElementById('categoryFilter');
       const currentCatVal = catFilter.value;
@@ -753,6 +1010,8 @@
         <option value="15">${t.alert15}</option>
         <option value="30">${t.alert30}</option>
       `;
+
+      updateAccountUI();
     }
 
     function setFilter(filter) {
@@ -799,7 +1058,7 @@
       document.getElementById('countSafe').textContent = formatNum(safeCount);
       document.getElementById('totalStockUnits').textContent = formatNum(totalStock);
 
-      const alertItems = products.filter(p => getDaysLeft(p.expiry) <= (p.alertDays || 7));
+      const alertItems = products.filter(p => getDaysLeft(p.expiry) <= (p.alertDays || thresholds.urgent));
       const badge = document.getElementById('notifBadge');
       if (alertItems.length > 0) {
         badge.textContent = formatNum(alertItems.length);
@@ -958,7 +1217,7 @@
       if (isHidden) {
         const alertItems = products
           .map(p => ({ ...p, daysLeft: getDaysLeft(p.expiry), displayName: getProductName(p) }))
-          .filter(p => p.daysLeft <= (p.alertDays || 7))
+          .filter(p => p.daysLeft <= (p.alertDays || thresholds.urgent))
           .sort((a, b) => a.daysLeft - b.daysLeft);
 
         const listEl = document.getElementById('notifList');
@@ -988,6 +1247,151 @@
       } else {
         modal.classList.add('hidden');
       }
+    }
+
+    // Settings & Google Profile Functions
+    function toggleSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      const isHidden = modal.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('setUrgentDays').value = thresholds.urgent;
+        document.getElementById('setWarningDays').value = thresholds.warning;
+        document.getElementById('thresholdErrorMsg').classList.add('hidden');
+        updateAccountUI();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function openGoogleSignInForm() {
+      document.getElementById('googleProfileForm').classList.remove('hidden');
+    }
+
+    function cancelGoogleSignInForm() {
+      document.getElementById('googleProfileForm').classList.add('hidden');
+      document.getElementById('googleProfileForm').reset();
+    }
+
+    function saveGoogleProfile(e) {
+      e.preventDefault();
+      const t = translations[currentLang] || translations.bn;
+      const name = document.getElementById('gNameInput').value.trim();
+      const email = document.getElementById('gEmailInput').value.trim();
+      if (!name || !email) return;
+      googleUser = { name, email };
+      localStorage.setItem(USER_KEY, JSON.stringify(googleUser));
+      cancelGoogleSignInForm();
+      updateAccountUI();
+      showToast(t.toastGoogleConnected);
+    }
+
+    function signOutGoogleProfile() {
+      const t = translations[currentLang] || translations.bn;
+      googleUser = null;
+      localStorage.removeItem(USER_KEY);
+      updateAccountUI();
+      showToast(t.toastGoogleSignedOut);
+    }
+
+    function updateAccountUI() {
+      const loggedOut = document.getElementById('googleLoggedOutView');
+      const loggedIn = document.getElementById('googleLoggedInView');
+      const dot = document.getElementById('accountDot');
+
+      if (googleUser) {
+        loggedOut.classList.add('hidden');
+        loggedIn.classList.remove('hidden');
+        dot.classList.remove('hidden');
+        document.getElementById('userDisplayName').textContent = googleUser.name;
+        document.getElementById('userDisplayEmail').textContent = googleUser.email;
+        document.getElementById('userAvatarInitial').textContent = (googleUser.name[0] || 'G').toUpperCase();
+      } else {
+        loggedIn.classList.add('hidden');
+        loggedOut.classList.remove('hidden');
+        dot.classList.add('hidden');
+      }
+    }
+
+    function saveThresholdSettings(e) {
+      e.preventDefault();
+      const t = translations[currentLang] || translations.bn;
+      const urgentVal = parseInt(document.getElementById('setUrgentDays').value, 10);
+      const warningVal = parseInt(document.getElementById('setWarningDays').value, 10);
+      const errEl = document.getElementById('thresholdErrorMsg');
+
+      if (isNaN(urgentVal) || isNaN(warningVal) || urgentVal < 1 || warningVal <= urgentVal) {
+        errEl.textContent = t.thresholdErr;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      thresholds = { urgent: urgentVal, warning: warningVal };
+      localStorage.setItem(THRESHOLD_KEY, JSON.stringify(thresholds));
+      applyTranslations();
+      renderApp();
+      toggleSettingsModal();
+      showToast(t.toastSettingsSaved);
+    }
+
+    function resetThresholdDefaults() {
+      const t = translations[currentLang] || translations.bn;
+      thresholds = { urgent: 7, warning: 30 };
+      localStorage.setItem(THRESHOLD_KEY, JSON.stringify(thresholds));
+      document.getElementById('setUrgentDays').value = 7;
+      document.getElementById('setWarningDays').value = 30;
+      document.getElementById('thresholdErrorMsg').classList.add('hidden');
+      applyTranslations();
+      renderApp();
+      showToast(t.toastSettingsSaved);
+    }
+
+    function exportBackupJSON() {
+      const data = {
+        app: 'ExpiryGuard',
+        exportedAt: new Date().toISOString(),
+        thresholds,
+        user: googleUser,
+        products
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `expiryguard-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJSON(e) {
+      const t = translations[currentLang] || translations.bn;
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (Array.isArray(parsed.products)) {
+            products = parsed.products;
+            saveToStorage();
+          }
+          if (parsed.thresholds && parsed.thresholds.urgent && parsed.thresholds.warning > parsed.thresholds.urgent) {
+            thresholds = parsed.thresholds;
+            localStorage.setItem(THRESHOLD_KEY, JSON.stringify(thresholds));
+          }
+          if (parsed.user) {
+            googleUser = parsed.user;
+            localStorage.setItem(USER_KEY, JSON.stringify(googleUser));
+          }
+          applyTranslations();
+          renderApp();
+          showToast(t.toastBackupRestored);
+        } catch (err) {
+          alert('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
     }
 
     function showToast(msg) {
